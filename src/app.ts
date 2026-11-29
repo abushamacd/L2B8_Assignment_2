@@ -4,8 +4,12 @@ import express, {
   type Response,
 } from "express";
 import { sendRes } from "./utils/sendRes";
+import routers from "./routes";
 
 const app: Application = express();
+
+// Data API
+app.use("/api/v1", routers);
 
 // Testing API
 app.get("/", (req: Request, res: Response) => {
