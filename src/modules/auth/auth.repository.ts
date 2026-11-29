@@ -1,6 +1,7 @@
 import { pool } from "../../config/db";
 import { AppError } from "../../errorFormating/appError";
 import type { IUser } from "../../interface/user";
+import type { IAuthSignin } from "./auth.interfaces";
 
 // sign up repository
 export const signUpRepo = async (payload: IUser) => {
@@ -25,4 +26,15 @@ export const signUpRepo = async (payload: IUser) => {
   );
   delete result.rows[0].password;
   return result.rows[0];
+};
+
+export const signInRepo = async (payload: IAuthSignin) => {
+  const user = await pool.query(
+    `
+    SELECT * FROM users WHERE email=$1  
+      `,
+    [payload?.email],
+  );
+
+  return user.rows[0];
 };

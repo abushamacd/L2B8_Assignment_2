@@ -13,3 +13,14 @@ export const signUpZod = z.object({
     }),
   }),
 });
+
+export const logInZod = z.object({
+  body: z.object({
+    email: z.string({
+      error: "Email is required",
+    }),
+    password: z.string({
+      error: "Password is required",
+    }),
+  }),
+});
