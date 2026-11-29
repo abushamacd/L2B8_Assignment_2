@@ -1,11 +1,5 @@
 import { type Response } from "express";
-
-type IApiRes<T> = {
-  statusCode: number;
-  success: boolean;
-  message?: string | null;
-  data?: T | null;
-};
+import type { IApiRes } from "../interface/apiRes";
 
 export const sendRes = <T>(res: Response, data: IApiRes<T>): void => {
   const resData: IApiRes<T> = {
