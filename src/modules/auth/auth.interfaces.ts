@@ -1,3 +1,5 @@
+import type { Role } from "../../enums/user";
+
 export type IAuthSignin = {
   email: string;
   password: string;
@@ -13,4 +15,9 @@ export interface IAuthUser {
 export interface ILoginData {
   token: string;
   user: IAuthUser;
+}
+
+export interface AuthUser {
+  id: number;
+  role: Role;
 }
