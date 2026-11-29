@@ -16,18 +16,15 @@ export const globalErrorHandler: ErrorRequestHandler = (
   res: Response,
   next: NextFunction,
 ) => {
-  let statusCode = 400;
   let message = "Something went wrong";
   let errorMessage: IErrorMessage[] = [];
 
   // Check
   if (error instanceof ZodError) {
     const simplifiedError = handleZodError(error);
-    statusCode = simplifiedError.statusCode;
     message = simplifiedError.message;
     errorMessage = simplifiedError.errorMessage;
   } else if (error instanceof AppError) {
-    statusCode = error?.statusCode;
     message = error?.message;
     errorMessage = error?.message
       ? [
@@ -50,7 +47,7 @@ export const globalErrorHandler: ErrorRequestHandler = (
   }
 
   // Return Response
-  res.status(statusCode).send({
+  res.send({
     success: false,
     message,
     errorMessage,

@@ -10,7 +10,6 @@ export const handleZodError = (err: ZodError): IErrorResponse => {
     };
   });
   return {
-    statusCode: 500,
     message: "Zod Validation Error",
     errorMessage: errors,
   };

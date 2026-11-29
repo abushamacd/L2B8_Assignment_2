@@ -8,9 +8,6 @@ export const signUpZod = z.object({
     email: z.string({
       error: "Email is required",
     }),
-    phone: z.string({
-      error: "Phone number is required",
-    }),
     password: z.string({
       error: "Password is required",
     }),
