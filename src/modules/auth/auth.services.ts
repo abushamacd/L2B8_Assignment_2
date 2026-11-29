@@ -37,7 +37,7 @@ export const signInService = async (
   };
 
   const token = jwt.sign(jwtPayload, config.jwt_secret, {
-    expiresIn: "1m",
+    expiresIn: "7d",
   });
 
   return {

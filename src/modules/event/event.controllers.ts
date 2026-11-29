@@ -1,26 +1,15 @@
 import { type Request, type Response } from "express";
 import { sendRes } from "../../utils/sendRes";
 import { tryCatch } from "../../utils/tryCatch";
-import { signInService, signUpService } from "./event.services";
-import type { IUser, IUserRes } from "../../interface/user";
-import type { ILoginData } from "./event.interfaces";
+import { createEventService } from "./event.services";
+import type { IEventRes } from "./event.interfaces";
 
-// sign up controller
-export const signUp = tryCatch(async (req: Request, res: Response) => {
-  const result = await signUpService(req.body);
-  sendRes<IUserRes>(res, {
+// create event controller
+export const createEvent = tryCatch(async (req: Request, res: Response) => {
+  const result = await createEventService(req.body, req.user!.id);
+  sendRes<IEventRes>(res, {
     success: true,
-    message: `Sign up successfully`,
-    data: result,
-  });
-});
-
-// login controller
-export const logIn = tryCatch(async (req: Request, res: Response) => {
-  const result = await signInService(req.body);
-  sendRes<ILoginData>(res, {
-    success: true,
-    message: `Login successfully`,
+    message: `Event create successfully`,
     data: result,
   });
 });

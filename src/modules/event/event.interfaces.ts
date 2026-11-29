@@ -1,16 +1,24 @@
-export type IAuthSignin = {
-  email: string;
-  password: string;
-};
-
-export interface IAuthUser {
-  id: number;
-  name: string;
-  email: string;
-  role: "attendee" | "organizer";
+export interface IEventData {
+  title: string;
+  description: string;
+  category: string;
+  date: string;
+  location: string;
+  total_seats: number;
+  price: number;
 }
 
-export interface ILoginData {
-  token: string;
-  user: IAuthUser;
+export interface IEventRes {
+  id: number;
+  title: string;
+  description: string;
+  category: string;
+  date: Date;
+  location: string;
+  total_seats: number;
+  available_seats: number;
+  price: string;
+  organizer_id: number;
+  created_at: Date;
+  updated_at: Date;
 }

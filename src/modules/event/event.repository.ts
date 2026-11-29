@@ -1,40 +1,31 @@
 import { pool } from "../../config/db";
 import { AppError } from "../../errorFormating/appError";
-import type { IUser } from "../../interface/user";
-import type { IAuthSignin } from "./event.interfaces";
+import type { IEventData } from "./event.interfaces";
 
 // sign up repository
-export const signUpRepo = async (payload: IUser) => {
-  const { name, email, password, role } = payload;
-  const hasEmail = await pool.query(
-    `
-    SELECT * FROM users WHERE email=$1  
-      `,
-    [email],
-  );
-
-  if (hasEmail?.rows[0]?.email === email) {
-    throw new AppError("Email already registered");
-  }
+export const createEventRepo = async (
+  payload: IEventData,
+  organizerId: number,
+) => {
+  const { title, description, category, date, location, total_seats, price } =
+    payload;
 
   const result = await pool.query(
-    `
-  INSERT INTO users (name, email, password,role)
-  VALUES ($1, $2, $3, COALESCE($4, 'attendee')) RETURNING * 
-    `,
-    [name, email, password, role],
+    `INSERT INTO events
+      (title, description, category, date, location, total_seats, available_seats, price, organizer_id)
+     VALUES ($1, $2, $3, $4, $5, $6, $6, $7, $8)
+     RETURNING *`,
+    [
+      title,
+      description,
+      category,
+      date,
+      location,
+      total_seats,
+      price,
+      organizerId,
+    ],
   );
-  delete result.rows[0].password;
+
   return result.rows[0];
-};
-
-export const signInRepo = async (payload: IAuthSignin) => {
-  const user = await pool.query(
-    `
-    SELECT * FROM users WHERE email=$1  
-      `,
-    [payload?.email],
-  );
-
-  return user.rows[0];
 };
