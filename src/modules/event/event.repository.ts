@@ -2,7 +2,7 @@ import { pool } from "../../config/db";
 import { AppError } from "../../errorFormating/appError";
 import type { IEventData } from "./event.interfaces";
 
-// sign up repository
+// create event repository
 export const createEventRepo = async (
   payload: IEventData,
   organizerId: number,
@@ -28,4 +28,16 @@ export const createEventRepo = async (
   );
 
   return result.rows[0];
+};
+
+// get events repository
+
+export const getEventsRepo = async (search: string | undefined) => {
+  const result = await pool.query(
+    `SELECT * FROM events
+   WHERE ($1::text IS NULL OR title ILIKE $1 OR description ILIKE $1)
+   ORDER BY created_at DESC`,
+    [search ? `%${search}%` : null],
+  );
+  return result.rows;
 };
