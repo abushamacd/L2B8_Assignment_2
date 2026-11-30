@@ -22,3 +22,13 @@ export interface IEventRes {
   created_at: Date;
   updated_at: Date;
 }
+
+export interface IOrganizer {
+  id: number;
+  name: string;
+  email: string;
+}
+
+export interface IEventWithOrganizer extends IEventRes {
+  organizer: IOrganizer;
+}

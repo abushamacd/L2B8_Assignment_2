@@ -1,7 +1,11 @@
 import { type Request, type Response } from "express";
 import { sendRes } from "../../utils/sendRes";
 import { tryCatch } from "../../utils/tryCatch";
-import { createEventService, getEventsService } from "./event.services";
+import {
+  createEventService,
+  getEventService,
+  getEventsService,
+} from "./event.services";
 import type { IEventRes } from "./event.interfaces";
 
 // create event controller
@@ -19,6 +23,17 @@ export const getEvents = tryCatch(async (req: Request, res: Response) => {
   const search =
     typeof req.query.search === "string" ? req.query.search : undefined;
   const result = await getEventsService(search);
+  sendRes(res, {
+    success: true,
+    message: `Events get successfully`,
+    data: result,
+  });
+});
+
+// create event controller
+export const getEvent = tryCatch(async (req: Request, res: Response) => {
+  const id = Number(req.params.id);
+  const result = await getEventService(id);
   sendRes(res, {
     success: true,
     message: `Events get successfully`,

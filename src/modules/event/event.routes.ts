@@ -1,6 +1,6 @@
 import express from "express";
 import reqValidetor from "../../middleware/reqValidetor";
-import { createEvent, getEvents } from "./event.controllers";
+import { createEvent, getEvent, getEvents } from "./event.controllers";
 import { ENUM_USER_ROLE } from "../../enums/user";
 import auth from "../../middleware/auth";
 import { createEventZod } from "./event.validations";
@@ -14,5 +14,7 @@ router
     createEvent,
   )
   .get(getEvents);
+
+router.route("/:id").get(getEvent);
 
 export default router;

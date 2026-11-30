@@ -31,7 +31,6 @@ export const createEventRepo = async (
 };
 
 // get events repository
-
 export const getEventsRepo = async (search: string | undefined) => {
   const result = await pool.query(
     `SELECT * FROM events
@@ -40,4 +39,20 @@ export const getEventsRepo = async (search: string | undefined) => {
     [search ? `%${search}%` : null],
   );
   return result.rows;
+};
+
+// get events repository
+export const getEventRepo = async (id: number) => {
+  const result = await pool.query(
+    `SELECT
+      events.*,
+      users.id    AS organizer_user_id,
+      users.name  AS organizer_name,
+      users.email AS organizer_email
+    FROM events
+    INNER JOIN users ON users.id = events.organizer_id
+    WHERE events.id = $1`,
+    [id],
+  );
+  return result;
 };

@@ -3,7 +3,11 @@ import type { IEventData, IEventRes } from "./event.interfaces";
 import { AppError } from "../../errorFormating/appError";
 import config from "../../config/env";
 import jwt, { type JwtPayload } from "jsonwebtoken";
-import { createEventRepo, getEventsRepo } from "./event.repository";
+import {
+  createEventRepo,
+  getEventRepo,
+  getEventsRepo,
+} from "./event.repository";
 
 // create event service
 export const createEventService = async (
@@ -18,5 +22,31 @@ export const createEventService = async (
 // create event service
 export const getEventsService = async (payload: string | undefined) => {
   const result = await getEventsRepo(payload);
+  return result;
+};
+
+// get event service
+export const getEventService = async (id: number) => {
+  if (!Number.isInteger(id) || id <= 0) {
+    throw new AppError("Invalid event id");
+  }
+
+  const result = await getEventRepo(id);
+  const row = result.rows[0];
+  if (!row) {
+    throw new AppError("Event not found");
+  }
+
+  const { organizer_user_id, organizer_name, organizer_email, ...event } = row;
+
+  return {
+    ...event,
+    organizer: {
+      id: organizer_user_id,
+      name: organizer_name,
+      email: organizer_email,
+    },
+  };
+
   return result;
 };
