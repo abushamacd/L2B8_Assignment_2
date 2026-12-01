@@ -1,6 +1,6 @@
 import { pool } from "../../config/db";
 
-// booking.repository.ts
+// create user booking
 export const findEventById = async (eventId: number) => {
   // console.log(eventId);
   const result = await pool.query(
@@ -55,4 +55,40 @@ export const findBookingsByAttendeeId = async (attendeeId: number) => {
     [attendeeId],
   );
   return result.rows;
+};
+
+// cancle user's booking
+export const findBookingWithEventDate = async (bookingId: number) => {
+  const result = await pool.query(
+    `SELECT
+       bookings.id,
+       bookings.event_id,
+       bookings.attendee_id,
+       bookings.tickets_booked,
+       bookings.status,
+       events.date AS event_date
+     FROM bookings
+     INNER JOIN events ON events.id = bookings.event_id
+     WHERE bookings.id = $1`,
+    [bookingId],
+  );
+  return result.rows[0] || null;
+};
+
+export const cancelBookingById = async (bookingId: number) => {
+  const result = await pool.query(
+    `UPDATE bookings SET status = 'cancelled' WHERE id = $1 RETURNING *`,
+    [bookingId],
+  );
+  return result.rows[0];
+};
+
+export const increaseAvailableSeats = async (
+  eventId: number,
+  tickets: number,
+) => {
+  await pool.query(
+    `UPDATE events SET available_seats = available_seats + $1 WHERE id = $2`,
+    [tickets, eventId],
+  );
 };

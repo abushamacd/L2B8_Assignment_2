@@ -2,6 +2,7 @@ import { type Request, type Response } from "express";
 import { sendRes } from "../../utils/sendRes";
 import { tryCatch } from "../../utils/tryCatch";
 import {
+  cancelBookingService,
   createBookingService,
   getUserBookingsService,
 } from "./booking.services";
@@ -35,3 +36,18 @@ export const getUserBookings = tryCatch(async (req: Request, res: Response) => {
     data: result,
   });
 });
+
+// cancle user's booking
+export const cancleUserBooking = tryCatch(
+  async (req: Request, res: Response) => {
+    const id = Number(req.params.id);
+
+    const result = await cancelBookingService(id, req.user?.id);
+
+    sendRes(res, {
+      success: true,
+      message: `Booking cancle successfully`,
+      data: result,
+    });
+  },
+);

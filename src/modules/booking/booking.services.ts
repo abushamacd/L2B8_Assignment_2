@@ -1,8 +1,11 @@
 import { AppError } from "../../errorFormating/appError";
 import {
+  cancelBookingById,
   decreaseAvailableSeats,
   findBookingsByAttendeeId,
+  findBookingWithEventDate,
   findEventById,
+  increaseAvailableSeats,
   insertBooking,
 } from "./booking.repository";
 
@@ -60,4 +63,36 @@ export const getUserBookingsService = async (userId: number) => {
     status: booking.status,
     created_at: booking.created_at,
   }));
+};
+
+// cancle user's booking service
+export const cancelBookingService = async (
+  bookingId: number,
+  userId: number,
+) => {
+  console.log(bookingId, userId);
+
+  if (!Number.isInteger(bookingId) || bookingId <= 0) {
+    throw new AppError("Invalid booking id");
+  }
+
+  const booking = await findBookingWithEventDate(bookingId);
+
+  if (!booking) throw new AppError("Booking not found");
+
+  if (booking.attendee_id !== userId)
+    throw new AppError("You can't cancle another user booking");
+
+  if (booking.status === "cancelled") {
+    throw new AppError("Booking is already cancelled");
+  }
+
+  if (new Date(booking.event_date) <= new Date()) {
+    throw new AppError("Cannot cancel a booking after the event has started");
+  }
+
+  const result = await cancelBookingById(bookingId);
+  await increaseAvailableSeats(booking.event_id, booking.tickets_booked);
+
+  return result;
 };
