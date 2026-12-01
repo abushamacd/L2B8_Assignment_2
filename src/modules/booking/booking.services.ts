@@ -1,6 +1,7 @@
 import { AppError } from "../../errorFormating/appError";
 import {
   decreaseAvailableSeats,
+  findBookingsByAttendeeId,
   findEventById,
   insertBooking,
 } from "./booking.repository";
@@ -39,4 +40,24 @@ export const createBookingService = async (
   const result = await insertBooking(eventId, userId, tickets, totalPrice);
 
   return result;
+};
+
+// get user booking service
+export const getUserBookingsService = async (userId: number) => {
+  const result = await findBookingsByAttendeeId(userId);
+  createBookingService;
+
+  return result.map((booking) => ({
+    id: booking.id,
+    event: {
+      id: booking.event_id,
+      title: booking.event_title,
+      date: booking.event_date,
+      location: booking.event_location,
+    },
+    tickets_booked: booking.tickets_booked,
+    total_price: booking.total_price,
+    status: booking.status,
+    created_at: booking.created_at,
+  }));
 };

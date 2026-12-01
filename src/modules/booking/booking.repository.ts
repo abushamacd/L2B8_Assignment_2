@@ -34,3 +34,25 @@ export const insertBooking = async (
   );
   return result.rows[0];
 };
+
+// get event for requested user's
+export const findBookingsByAttendeeId = async (attendeeId: number) => {
+  const result = await pool.query(
+    `SELECT
+       bookings.id,
+       bookings.tickets_booked,
+       bookings.total_price,
+       bookings.status,
+       bookings.created_at,
+       events.id       AS event_id,
+       events.title    AS event_title,
+       events.date     AS event_date,
+       events.location AS event_location
+     FROM bookings
+     JOIN events ON events.id = bookings.event_id
+     WHERE bookings.attendee_id = $1
+     ORDER BY bookings.created_at DESC, bookings.id DESC`,
+    [attendeeId],
+  );
+  return result.rows;
+};

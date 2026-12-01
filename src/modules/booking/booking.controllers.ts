@@ -1,7 +1,10 @@
 import { type Request, type Response } from "express";
 import { sendRes } from "../../utils/sendRes";
 import { tryCatch } from "../../utils/tryCatch";
-import { createBookingService } from "./booking.services";
+import {
+  createBookingService,
+  getUserBookingsService,
+} from "./booking.services";
 
 // create event controller
 export const createBooking = tryCatch(async (req: Request, res: Response) => {
@@ -16,6 +19,19 @@ export const createBooking = tryCatch(async (req: Request, res: Response) => {
   sendRes(res, {
     success: true,
     message: `Book event successfully`,
+    data: result,
+  });
+});
+
+// get user's bookings
+export const getUserBookings = tryCatch(async (req: Request, res: Response) => {
+  const { event_id, tickets_booked } = req.body;
+
+  const result = await getUserBookingsService(req.user?.id);
+
+  sendRes(res, {
+    success: true,
+    message: `Bookings retrieved successfully`,
     data: result,
   });
 });
