@@ -9,7 +9,9 @@ import {
   findEventById,
   getEventRepo,
   getEventsRepo,
+  getSoldTickets,
   hasConfirmedBookings,
+  updateEventById,
 } from "./event.repository";
 import { updateable_fields } from "./event.constants";
 
@@ -35,16 +37,46 @@ export const updateEventService = async (
   userId: number,
   payload: Record<string, unknown>,
 ) => {
-  const fields: Record<string, unknown> = {};
+  if (!Number.isInteger(eventId) || eventId <= 0) {
+    throw new AppError("Invalid event id");
+  }
+
+  const update_fields: Record<string, unknown> = {};
   for (const field of updateable_fields) {
     if (payload?.[field] !== undefined) {
-      fields[field] = payload[field];
+      update_fields[field] = payload[field];
     }
   }
 
-  if (Object.keys(fields).length === 0) {
+  if (Object.keys(update_fields).length === 0) {
     throw new AppError("At least one updatable field is required");
   }
+
+  const event = await findEventById(eventId);
+  if (!event) throw new AppError("Event not found");
+
+  // 2. Must be the owner
+  if (event.organizer_id !== userId)
+    throw new AppError("You are not the event owner");
+
+  const fields = { ...payload };
+
+  // 3. Seat adjustment, only when total_seats is sent
+  if (typeof payload.total_seats === "number") {
+    const sold = await getSoldTickets(eventId);
+    const available = payload.total_seats - sold;
+
+    if (available < 0) {
+      throw new AppError(
+        "Total seats cannot be lower than tickets already sold",
+      );
+    }
+
+    fields.available_seats = available;
+  }
+
+  // // 4. Update only the sent fields
+  return await updateEventById(eventId, fields);
 };
 
 // delete event service
@@ -75,7 +107,6 @@ export const getEventService = async (id: number) => {
 
 // get event service
 export const deleteEventService = async (eventId: number, userId: number) => {
-  console.log(eventId, userId);
   if (!Number.isInteger(eventId) || eventId <= 0) {
     throw new AppError("Invalid event id");
   }

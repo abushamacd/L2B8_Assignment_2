@@ -1,5 +1,6 @@
 import { pool } from "../../config/db";
 import { AppError } from "../../errorFormating/appError";
+import { updateable_fields } from "./event.constants";
 import type { IEventData } from "./event.interfaces";
 
 // create event repository
@@ -78,4 +79,58 @@ export const hasConfirmedBookings = async (
 
 export const deleteEventById = async (eventId: number): Promise<void> => {
   await pool.query(`DELETE FROM events WHERE id = $1`, [eventId]);
+};
+
+// update event
+export const getSoldTickets = async (eventId: number): Promise<number> => {
+  const result = await pool.query(
+    `SELECT COALESCE(SUM(tickets_booked), 0)::int AS sold
+     FROM bookings
+     WHERE event_id = $1 AND status = 'confirmed'`,
+    [eventId],
+  );
+  return result.rows[0].sold;
+};
+
+export const updateEventById = async (
+  id: number,
+  fields: Record<string, unknown>,
+) => {
+  const setParts: string[] = [];
+  const values: unknown[] = [];
+
+  for (const column of updateable_fields) {
+    if (fields[column] !== undefined) {
+      values.push(fields[column]);
+      setParts.push(`${column} = $${values.length}`);
+    }
+  }
+
+  values.push(id);
+
+  const result = await pool.query(
+    `UPDATE events SET
+       title           = COALESCE($1, title),
+       description     = COALESCE($2, description),
+       category        = COALESCE($3, category),
+       date            = COALESCE($4, date),
+       location        = COALESCE($5, location),
+       total_seats     = COALESCE($6, total_seats),
+       available_seats = COALESCE($7, available_seats),
+       price           = COALESCE($8, price)
+     WHERE id = $9
+     RETURNING *`,
+    [
+      fields.title ?? null,
+      fields.description ?? null,
+      fields.category ?? null,
+      fields.date ?? null,
+      fields.location ?? null,
+      fields.total_seats ?? null,
+      fields.available_seats ?? null,
+      fields.price ?? null,
+      id,
+    ],
+  );
+  return result.rows[0];
 };
