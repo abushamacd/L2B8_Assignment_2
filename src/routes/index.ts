@@ -2,6 +2,7 @@ import express from "express";
 const router = express.Router();
 import authRoute from "../modules/auth/auth.routes";
 import eventRoute from "../modules/event/event.routes";
+import bookingRoute from "../modules/booking/booking.routes";
 
 const appRoutes = [
   {
@@ -11,6 +12,10 @@ const appRoutes = [
   {
     path: "/events",
     route: eventRoute,
+  },
+  {
+    path: "/bookings",
+    route: bookingRoute,
   },
 ];
 
