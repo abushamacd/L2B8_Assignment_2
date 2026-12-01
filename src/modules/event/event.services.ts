@@ -11,6 +11,7 @@ import {
   getEventsRepo,
   hasConfirmedBookings,
 } from "./event.repository";
+import { updateable_fields } from "./event.constants";
 
 // create event service
 export const createEventService = async (
@@ -26,6 +27,24 @@ export const createEventService = async (
 export const getEventsService = async (payload: string | undefined) => {
   const result = await getEventsRepo(payload);
   return result;
+};
+
+// update event service
+export const updateEventService = async (
+  eventId: number,
+  userId: number,
+  payload: Record<string, unknown>,
+) => {
+  const fields: Record<string, unknown> = {};
+  for (const field of updateable_fields) {
+    if (payload?.[field] !== undefined) {
+      fields[field] = payload[field];
+    }
+  }
+
+  if (Object.keys(fields).length === 0) {
+    throw new AppError("At least one updatable field is required");
+  }
 };
 
 // delete event service

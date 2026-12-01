@@ -5,6 +5,7 @@ import {
   deleteEvent,
   getEvent,
   getEvents,
+  updateEvent,
 } from "./event.controllers";
 import { ENUM_USER_ROLE } from "../../enums/user";
 import auth from "../../middleware/auth";
@@ -20,7 +21,10 @@ router
   )
   .get(getEvents);
 
-router.route("/:id").get(getEvent);
-router.route("/:id").delete(auth(ENUM_USER_ROLE.ORGANIZER), deleteEvent);
+router
+  .route("/:id")
+  .get(getEvent)
+  .patch(auth(ENUM_USER_ROLE.ORGANIZER), updateEvent)
+  .delete(auth(ENUM_USER_ROLE.ORGANIZER), deleteEvent);
 
 export default router;

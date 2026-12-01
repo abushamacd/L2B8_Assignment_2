@@ -6,6 +6,7 @@ import {
   deleteEventService,
   getEventService,
   getEventsService,
+  updateEventService,
 } from "./event.services";
 import type { IEventRes } from "./event.interfaces";
 
@@ -38,6 +39,17 @@ export const getEvent = tryCatch(async (req: Request, res: Response) => {
   sendRes(res, {
     success: true,
     message: `Events get successfully`,
+    data: result,
+  });
+});
+
+// update event controller
+export const updateEvent = tryCatch(async (req: Request, res: Response) => {
+  const eventId = Number(req.params.id);
+  const result = await updateEventService(eventId, req.user?.id, req.body);
+  sendRes(res, {
+    success: true,
+    message: `Events update successfully`,
     data: result,
   });
 });
