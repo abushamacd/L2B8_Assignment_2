@@ -3,6 +3,7 @@ import { sendRes } from "../../utils/sendRes";
 import { tryCatch } from "../../utils/tryCatch";
 import {
   createEventService,
+  deleteEventService,
   getEventService,
   getEventsService,
 } from "./event.services";
@@ -37,6 +38,17 @@ export const getEvent = tryCatch(async (req: Request, res: Response) => {
   sendRes(res, {
     success: true,
     message: `Events get successfully`,
+    data: result,
+  });
+});
+
+// delete event controller
+export const deleteEvent = tryCatch(async (req: Request, res: Response) => {
+  const eventId = Number(req.params.id);
+  const result = await deleteEventService(eventId, req.user?.id);
+  sendRes(res, {
+    success: true,
+    message: `Events delete successfully`,
     data: result,
   });
 });

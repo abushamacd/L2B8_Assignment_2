@@ -5,8 +5,11 @@ import config from "../../config/env";
 import jwt, { type JwtPayload } from "jsonwebtoken";
 import {
   createEventRepo,
+  deleteEventById,
+  findEventById,
   getEventRepo,
   getEventsRepo,
+  hasConfirmedBookings,
 } from "./event.repository";
 
 // create event service
@@ -25,7 +28,7 @@ export const getEventsService = async (payload: string | undefined) => {
   return result;
 };
 
-// get event service
+// delete event service
 export const getEventService = async (id: number) => {
   if (!Number.isInteger(id) || id <= 0) {
     throw new AppError("Invalid event id");
@@ -49,4 +52,30 @@ export const getEventService = async (id: number) => {
   };
 
   return result;
+};
+
+// get event service
+export const deleteEventService = async (eventId: number, userId: number) => {
+  console.log(eventId, userId);
+  if (!Number.isInteger(eventId) || eventId <= 0) {
+    throw new AppError("Invalid event id");
+  }
+
+  const event = await findEventById(eventId);
+  if (!event) {
+    throw new AppError("Event not found");
+  }
+
+  if (event.organizer_id !== userId) {
+    throw new AppError("You are not the event owner");
+  }
+
+  const confirmed = await hasConfirmedBookings(eventId);
+
+  if (confirmed) {
+    throw new AppError("Cannot delete an event that has confirmed bookings");
+  }
+
+  await deleteEventById(eventId);
+  return null;
 };

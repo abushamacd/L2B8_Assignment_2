@@ -56,3 +56,26 @@ export const getEventRepo = async (id: number) => {
   );
   return result;
 };
+
+// Event delete
+export const findEventById = async (id: number) => {
+  const result = await pool.query(
+    `SELECT id, organizer_id FROM events WHERE id = $1`,
+    [id],
+  );
+  return result.rows[0] || null;
+};
+
+export const hasConfirmedBookings = async (
+  eventId: number,
+): Promise<boolean> => {
+  const result = await pool.query(
+    `SELECT 1 FROM bookings WHERE event_id = $1 AND status = 'confirmed' LIMIT 1`,
+    [eventId],
+  );
+  return result.rows.length > 0;
+};
+
+export const deleteEventById = async (eventId: number): Promise<void> => {
+  await pool.query(`DELETE FROM events WHERE id = $1`, [eventId]);
+};
