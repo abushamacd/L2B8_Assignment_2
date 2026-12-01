@@ -3,7 +3,7 @@ import { AppError } from "../../errorFormating/appError";
 import { updateable_fields } from "./event.constants";
 import type { IEventData } from "./event.interfaces";
 
-// create event repository
+// Create event
 export const createEventRepo = async (
   payload: IEventData,
   organizerId: number,
@@ -31,7 +31,7 @@ export const createEventRepo = async (
   return result.rows[0];
 };
 
-// get events repository
+// Get all events
 export const getEventsRepo = async (search: string | undefined) => {
   const result = await pool.query(
     `SELECT * FROM events
@@ -42,7 +42,7 @@ export const getEventsRepo = async (search: string | undefined) => {
   return result.rows;
 };
 
-// get events repository
+// Get event by Id
 export const getEventRepo = async (id: number) => {
   const result = await pool.query(
     `SELECT
@@ -58,7 +58,7 @@ export const getEventRepo = async (id: number) => {
   return result;
 };
 
-// Event delete
+// Event find by Id
 export const findEventById = async (id: number) => {
   const result = await pool.query(
     `SELECT id, organizer_id FROM events WHERE id = $1`,
@@ -67,6 +67,7 @@ export const findEventById = async (id: number) => {
   return result.rows[0] || null;
 };
 
+// Find booked event
 export const hasConfirmedBookings = async (
   eventId: number,
 ): Promise<boolean> => {
@@ -77,11 +78,12 @@ export const hasConfirmedBookings = async (
   return result.rows.length > 0;
 };
 
+// Delete event
 export const deleteEventById = async (eventId: number): Promise<void> => {
   await pool.query(`DELETE FROM events WHERE id = $1`, [eventId]);
 };
 
-// update event
+// Get sold tickets
 export const getSoldTickets = async (eventId: number): Promise<number> => {
   const result = await pool.query(
     `SELECT COALESCE(SUM(tickets_booked), 0)::int AS sold
@@ -92,6 +94,7 @@ export const getSoldTickets = async (eventId: number): Promise<number> => {
   return result.rows[0].sold;
 };
 
+// Update event
 export const updateEventById = async (
   id: number,
   fields: Record<string, unknown>,

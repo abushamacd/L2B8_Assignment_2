@@ -15,7 +15,7 @@ import {
 } from "./event.repository";
 import { updateable_fields } from "./event.constants";
 
-// create event service
+// Create event
 export const createEventService = async (
   payload: IEventData,
   organizerId: number,
@@ -25,13 +25,39 @@ export const createEventService = async (
   return result;
 };
 
-// create event service
+// Get all events
 export const getEventsService = async (payload: string | undefined) => {
   const result = await getEventsRepo(payload);
   return result;
 };
 
-// update event service
+// Get event by Id
+export const getEventService = async (id: number) => {
+  if (!Number.isInteger(id) || id <= 0) {
+    throw new AppError("Invalid event id");
+  }
+
+  const result = await getEventRepo(id);
+  const row = result.rows[0];
+  if (!row) {
+    throw new AppError("Event not found");
+  }
+
+  const { organizer_user_id, organizer_name, organizer_email, ...event } = row;
+
+  return {
+    ...event,
+    organizer: {
+      id: organizer_user_id,
+      name: organizer_name,
+      email: organizer_email,
+    },
+  };
+
+  return result;
+};
+
+// Update event
 export const updateEventService = async (
   eventId: number,
   userId: number,
@@ -75,37 +101,11 @@ export const updateEventService = async (
     fields.available_seats = available;
   }
 
-  // // 4. Update only the sent fields
-  return await updateEventById(eventId, fields);
-};
-
-// delete event service
-export const getEventService = async (id: number) => {
-  if (!Number.isInteger(id) || id <= 0) {
-    throw new AppError("Invalid event id");
-  }
-
-  const result = await getEventRepo(id);
-  const row = result.rows[0];
-  if (!row) {
-    throw new AppError("Event not found");
-  }
-
-  const { organizer_user_id, organizer_name, organizer_email, ...event } = row;
-
-  return {
-    ...event,
-    organizer: {
-      id: organizer_user_id,
-      name: organizer_name,
-      email: organizer_email,
-    },
-  };
-
+  const result = await updateEventById(eventId, fields);
   return result;
 };
 
-// get event service
+// Delete event
 export const deleteEventService = async (eventId: number, userId: number) => {
   if (!Number.isInteger(eventId) || eventId <= 0) {
     throw new AppError("Invalid event id");

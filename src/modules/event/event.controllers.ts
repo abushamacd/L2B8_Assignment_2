@@ -10,7 +10,7 @@ import {
 } from "./event.services";
 import type { IEventRes } from "./event.interfaces";
 
-// create event controller
+// Create event
 export const createEvent = tryCatch(async (req: Request, res: Response) => {
   const result = await createEventService(req.body, req.user!.id);
   sendRes<IEventRes>(res, {
@@ -20,7 +20,7 @@ export const createEvent = tryCatch(async (req: Request, res: Response) => {
   });
 });
 
-// create event controller
+// Get all events
 export const getEvents = tryCatch(async (req: Request, res: Response) => {
   const search =
     typeof req.query.search === "string" ? req.query.search : undefined;
@@ -32,7 +32,7 @@ export const getEvents = tryCatch(async (req: Request, res: Response) => {
   });
 });
 
-// create event controller
+// Get event by Id
 export const getEvent = tryCatch(async (req: Request, res: Response) => {
   const id = Number(req.params.id);
   const result = await getEventService(id);
@@ -43,7 +43,7 @@ export const getEvent = tryCatch(async (req: Request, res: Response) => {
   });
 });
 
-// update event controller
+// Update event
 export const updateEvent = tryCatch(async (req: Request, res: Response) => {
   const eventId = Number(req.params.id);
   const result = await updateEventService(eventId, req.user?.id, req.body);
@@ -54,7 +54,7 @@ export const updateEvent = tryCatch(async (req: Request, res: Response) => {
   });
 });
 
-// delete event controller
+// Delete event
 export const deleteEvent = tryCatch(async (req: Request, res: Response) => {
   const eventId = Number(req.params.id);
   const result = await deleteEventService(eventId, req.user?.id);

@@ -3,7 +3,7 @@ import { AppError } from "../../errorFormating/appError";
 import type { IUser } from "../../interface/user";
 import type { IAuthSignin } from "./auth.interfaces";
 
-// sign up repository
+// User sign up
 export const signUpRepo = async (payload: IUser) => {
   const { name, email, password, role } = payload;
   const hasEmail = await pool.query(
@@ -28,7 +28,8 @@ export const signUpRepo = async (payload: IUser) => {
   return result.rows[0];
 };
 
-export const signInRepo = async (payload: IAuthSignin) => {
+// User login
+export const logInRepo = async (payload: IAuthSignin) => {
   const user = await pool.query(
     `
     SELECT * FROM users WHERE email=$1  

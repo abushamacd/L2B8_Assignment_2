@@ -5,7 +5,7 @@ import { signInService, signUpService } from "./auth.services";
 import type { IUser, IUserRes } from "../../interface/user";
 import type { ILoginData } from "./auth.interfaces";
 
-// sign up controller
+// User sign up
 export const signUp = tryCatch(async (req: Request, res: Response) => {
   const result = await signUpService(req.body);
   sendRes<IUserRes>(res, {
@@ -15,7 +15,7 @@ export const signUp = tryCatch(async (req: Request, res: Response) => {
   });
 });
 
-// login controller
+// User login
 export const logIn = tryCatch(async (req: Request, res: Response) => {
   const result = await signInService(req.body);
   sendRes<ILoginData>(res, {

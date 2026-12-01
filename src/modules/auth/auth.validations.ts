@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+// User sign up zod
 export const signUpZod = z.object({
   body: z.object({
     name: z.string({
@@ -14,6 +15,7 @@ export const signUpZod = z.object({
   }),
 });
 
+// User login zod
 export const logInZod = z.object({
   body: z.object({
     email: z.string({

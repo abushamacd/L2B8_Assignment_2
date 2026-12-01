@@ -1,12 +1,12 @@
 import bcrypt from "bcryptjs";
 import type { IUser, IUserRes } from "../../interface/user";
-import { signInRepo, signUpRepo } from "./auth.repository";
+import { logInRepo, signUpRepo } from "./auth.repository";
 import type { IAuthSignin, ILoginData } from "./auth.interfaces";
 import { AppError } from "../../errorFormating/appError";
 import config from "../../config/env";
 import jwt, { type JwtPayload } from "jsonwebtoken";
 
-// sign up service
+// User sign up
 export const signUpService = async (payload: IUser): Promise<IUserRes> => {
   const hashPassword = await bcrypt.hash(payload?.password, 10);
   payload.password = hashPassword;
@@ -15,12 +15,12 @@ export const signUpService = async (payload: IUser): Promise<IUserRes> => {
   return result;
 };
 
-// sign in service
+// User login
 export const signInService = async (
   payload: IAuthSignin,
 ): Promise<ILoginData> => {
   // existency check
-  const user = await signInRepo(payload);
+  const user = await logInRepo(payload);
 
   if (!user) {
     throw new AppError("Invalid email or password");
