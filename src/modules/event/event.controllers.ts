@@ -47,7 +47,7 @@ export const getEvent = tryCatch(async (req: Request, res: Response) => {
 export const updateEvent = tryCatch(async (req: Request, res: Response) => {
   const eventId = Number(req.params.id);
   const result = await updateEventService(eventId, req.user?.id, req.body);
-  sendRes(res, {
+  sendRes<IEventRes>(res, {
     success: true,
     message: `Events update successfully`,
     data: result,

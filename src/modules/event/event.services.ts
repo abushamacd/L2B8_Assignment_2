@@ -70,7 +70,7 @@ export const updateEventService = async (
   eventId: number,
   userId: number,
   payload: Record<string, unknown>,
-) => {
+): Promise<IEventRes> => {
   if (!Number.isInteger(eventId) || eventId <= 0) {
     throw new AppError("Invalid event id");
   }
@@ -89,13 +89,11 @@ export const updateEventService = async (
   const event = await findEventById(eventId);
   if (!event) throw new AppError("Event not found");
 
-  // 2. Must be the owner
   if (event.organizer_id !== userId)
     throw new AppError("You are not the event owner");
 
   const fields = { ...payload };
 
-  // 3. Seat adjustment, only when total_seats is sent
   if (typeof payload.total_seats === "number") {
     const sold = await getSoldTickets(eventId);
     const available = payload.total_seats - sold;
