@@ -26,8 +26,10 @@ export const createEventService = async (
 };
 
 // Get all events
-export const getEventsService = async (payload: string | undefined) => {
-  const result = await getEventsRepo(payload);
+export const getEventsService = async (
+  search: string | undefined,
+): Promise<IEventRes[]> => {
+  const result = await getEventsRepo(search);
   return result;
 };
 

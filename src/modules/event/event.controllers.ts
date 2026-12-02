@@ -25,9 +25,9 @@ export const getEvents = tryCatch(async (req: Request, res: Response) => {
   const search =
     typeof req.query.search === "string" ? req.query.search : undefined;
   const result = await getEventsService(search);
-  sendRes(res, {
+  sendRes<IEventRes[]>(res, {
     success: true,
-    message: `Events get successfully`,
+    message: `Events retrieved successfully`,
     data: result,
   });
 });
