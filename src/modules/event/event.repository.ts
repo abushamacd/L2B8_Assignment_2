@@ -58,33 +58,8 @@ export const getEventRepo = async (id: number) => {
   return result?.rows[0];
 };
 
-// Event find by Id
-export const findEventById = async (id: number) => {
-  const result = await pool.query(
-    `SELECT id, organizer_id FROM events WHERE id = $1`,
-    [id],
-  );
-  return result.rows[0] || null;
-};
-
-// Find booked event
-export const hasConfirmedBookings = async (
-  eventId: number,
-): Promise<boolean> => {
-  const result = await pool.query(
-    `SELECT 1 FROM bookings WHERE event_id = $1 AND status = 'confirmed' LIMIT 1`,
-    [eventId],
-  );
-  return result.rows.length > 0;
-};
-
-// Delete event
-export const deleteEventById = async (eventId: number): Promise<void> => {
-  await pool.query(`DELETE FROM events WHERE id = $1`, [eventId]);
-};
-
 // Get sold tickets
-export const getSoldTickets = async (eventId: number): Promise<number> => {
+export const getSoldTickets = async (eventId: number) => {
   const result = await pool.query(
     `SELECT COALESCE(SUM(tickets_booked), 0)::int AS sold
      FROM bookings
@@ -136,4 +111,27 @@ export const updateEventById = async (
     ],
   );
   return result.rows[0];
+};
+
+// Event find by Id
+export const findEventById = async (id: number) => {
+  const result = await pool.query(
+    `SELECT id, organizer_id FROM events WHERE id = $1`,
+    [id],
+  );
+  return result.rows[0] || null;
+};
+
+// Find booked event
+export const hasConfirmedBookings = async (eventId: number) => {
+  const result = await pool.query(
+    `SELECT 1 FROM bookings WHERE event_id = $1 AND status = 'confirmed' LIMIT 1`,
+    [eventId],
+  );
+  return result.rows.length > 0;
+};
+
+// Delete event
+export const deleteEventById = async (eventId: number) => {
+  await pool.query(`DELETE FROM events WHERE id = $1`, [eventId]);
 };

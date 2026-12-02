@@ -112,7 +112,10 @@ export const updateEventService = async (
 };
 
 // Delete event
-export const deleteEventService = async (eventId: number, userId: number) => {
+export const deleteEventService = async (
+  eventId: number,
+  userId: number,
+): Promise<null> => {
   if (!Number.isInteger(eventId) || eventId <= 0) {
     throw new AppError("Invalid event id");
   }

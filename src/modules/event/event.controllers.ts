@@ -58,9 +58,9 @@ export const updateEvent = tryCatch(async (req: Request, res: Response) => {
 export const deleteEvent = tryCatch(async (req: Request, res: Response) => {
   const eventId = Number(req.params.id);
   const result = await deleteEventService(eventId, req.user?.id);
-  sendRes(res, {
+  sendRes<null>(res, {
     success: true,
-    message: `Events delete successfully`,
+    message: `Event deleted successfully`,
     data: result,
   });
 });
