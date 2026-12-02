@@ -36,7 +36,7 @@ export const createBooking = async (
   return result?.rows[0];
 };
 
-// get event for requested user's
+// Get requested user booking
 export const findBookingsByAttendeeId = async (attendeeId: number) => {
   const result = await pool.query(
     `SELECT
@@ -55,7 +55,7 @@ export const findBookingsByAttendeeId = async (attendeeId: number) => {
      ORDER BY bookings.created_at DESC, bookings.id DESC`,
     [attendeeId],
   );
-  return result.rows;
+  return result?.rows;
 };
 
 // cancle user's booking

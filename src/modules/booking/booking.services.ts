@@ -1,5 +1,5 @@
 import { AppError } from "../../errorFormating/appError";
-import type { IBookingRes } from "./booking.interfaces";
+import type { IBookingListRes, IBookingRes } from "./booking.interfaces";
 import {
   cancelBookingById,
   createBooking,
@@ -16,8 +16,6 @@ export const createBookingService = async (
   eventId: number,
   tickets: number,
 ): Promise<IBookingRes> => {
-  console.log(userId, eventId, tickets);
-
   const event = await findEventById(eventId);
   if (!event) throw new AppError("Event not found");
 
@@ -41,10 +39,11 @@ export const createBookingService = async (
   return result;
 };
 
-// get user booking service
-export const getUserBookingsService = async (userId: number) => {
+// Get user's booking service
+export const getUserBookingsService = async (
+  userId: number,
+): Promise<IBookingListRes[]> => {
   const result = await findBookingsByAttendeeId(userId);
-  createBookingService;
 
   return result.map((booking) => ({
     id: booking.id,

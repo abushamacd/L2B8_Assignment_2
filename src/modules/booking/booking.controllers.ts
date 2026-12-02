@@ -6,7 +6,7 @@ import {
   createBookingService,
   getUserBookingsService,
 } from "./booking.services";
-import type { IBookingRes } from "./booking.interfaces";
+import type { IBookingListRes, IBookingRes } from "./booking.interfaces";
 
 // Create event
 export const createBooking = tryCatch(async (req: Request, res: Response) => {
@@ -25,13 +25,11 @@ export const createBooking = tryCatch(async (req: Request, res: Response) => {
   });
 });
 
-// get user's bookings
+// Get user's bookings
 export const getUserBookings = tryCatch(async (req: Request, res: Response) => {
-  const { event_id, tickets_booked } = req.body;
-
   const result = await getUserBookingsService(req.user?.id);
 
-  sendRes(res, {
+  sendRes<IBookingListRes[]>(res, {
     success: true,
     message: `Bookings retrieved successfully`,
     data: result,

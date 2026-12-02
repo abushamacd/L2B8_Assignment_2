@@ -10,3 +10,19 @@ export interface IBookingRes {
   created_at: string;
   updated_at: string;
 }
+
+export interface BookingEvent {
+  id: number;
+  title: string;
+  date: string;
+  location: string;
+}
+
+export interface IBookingListRes {
+  id: number;
+  event: BookingEvent;
+  tickets_booked: number;
+  total_price: string;
+  status: BookingStatus;
+  created_at: string;
+}
