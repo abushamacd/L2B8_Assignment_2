@@ -58,8 +58,8 @@ export const findBookingsByAttendeeId = async (attendeeId: number) => {
   return result?.rows;
 };
 
-// cancle user's booking
-export const findBookingWithEventDate = async (bookingId: number) => {
+// Find booking by id for cancel
+export const findBookingById = async (bookingId: number) => {
   const result = await pool.query(
     `SELECT
        bookings.id,
@@ -76,6 +76,7 @@ export const findBookingWithEventDate = async (bookingId: number) => {
   return result.rows[0] || null;
 };
 
+// Cancel requested user's booking
 export const cancelBookingById = async (bookingId: number) => {
   const result = await pool.query(
     `UPDATE bookings SET status = 'cancelled' WHERE id = $1 RETURNING *`,
@@ -84,6 +85,7 @@ export const cancelBookingById = async (bookingId: number) => {
   return result.rows[0];
 };
 
+// After cancel booking increase the event seat
 export const increaseAvailableSeats = async (
   eventId: number,
   tickets: number,

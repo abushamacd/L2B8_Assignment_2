@@ -36,16 +36,16 @@ export const getUserBookings = tryCatch(async (req: Request, res: Response) => {
   });
 });
 
-// cancle user's booking
-export const cancleUserBooking = tryCatch(
+// Cancel user's booking
+export const cancelUserBooking = tryCatch(
   async (req: Request, res: Response) => {
     const id = Number(req.params.id);
 
     const result = await cancelBookingService(id, req.user?.id);
 
-    sendRes(res, {
+    sendRes<IBookingRes>(res, {
       success: true,
-      message: `Booking cancle successfully`,
+      message: `Booking cancelled successfully`,
       data: result,
     });
   },

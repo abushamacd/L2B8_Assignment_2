@@ -5,7 +5,7 @@ import {
   createBooking,
   decreaseAvailableSeats,
   findBookingsByAttendeeId,
-  findBookingWithEventDate,
+  findBookingById,
   findEventById,
   increaseAvailableSeats,
 } from "./booking.repository";
@@ -60,18 +60,16 @@ export const getUserBookingsService = async (
   }));
 };
 
-// cancle user's booking service
+// Cancel user's booking service
 export const cancelBookingService = async (
   bookingId: number,
   userId: number,
-) => {
-  console.log(bookingId, userId);
-
+): Promise<IBookingRes> => {
   if (!Number.isInteger(bookingId) || bookingId <= 0) {
     throw new AppError("Invalid booking id");
   }
 
-  const booking = await findBookingWithEventDate(bookingId);
+  const booking = await findBookingById(bookingId);
 
   if (!booking) throw new AppError("Booking not found");
 

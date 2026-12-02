@@ -1,4 +1,4 @@
-export type BookingStatus = "confirmed" | "pending" | "cancelled"; // adjust to match your DB enum
+export type BookingStatus = "confirmed" | "cancelled";
 
 export interface IBookingRes {
   id: number;

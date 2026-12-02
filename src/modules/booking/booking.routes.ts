@@ -2,7 +2,7 @@ import express from "express";
 import reqValidetor from "../../middleware/reqValidetor";
 import { createBookingZod } from "./booking.validations";
 import {
-  cancleUserBooking,
+  cancelUserBooking,
   createBooking,
   getUserBookings,
 } from "./booking.controllers";
@@ -14,6 +14,6 @@ router
   .post(auth(), reqValidetor(createBookingZod), createBooking)
   .get(auth(), getUserBookings);
 
-router.patch("/:id/cancel", auth(), cancleUserBooking);
+router.patch("/:id/cancel", auth(), cancelUserBooking);
 
 export default router;
