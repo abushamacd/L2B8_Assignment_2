@@ -12,10 +12,10 @@ import type { IEventRes } from "./event.interfaces";
 
 // Create event
 export const createEvent = tryCatch(async (req: Request, res: Response) => {
-  const result = await createEventService(req.body, req.user!.id);
+  const result = await createEventService(req.body, req.user?.id);
   sendRes<IEventRes>(res, {
     success: true,
-    message: `Event create successfully`,
+    message: `Event created successfully`,
     data: result,
   });
 });

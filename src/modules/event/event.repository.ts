@@ -28,7 +28,7 @@ export const createEventRepo = async (
     ],
   );
 
-  return result.rows[0];
+  return result?.rows[0];
 };
 
 // Get all events

@@ -8,11 +8,11 @@ export const createEventZod = z.object({
     date: z.iso.datetime({ error: "Valid date is required" }),
     location: z.string({ error: "Location is required" }),
     total_seats: z
-      .number({ error: "Total seats is required" })
+      .number({ error: "Total seats is required as number" })
       .int("Total seats must be a intiger number")
       .positive("Total seats must be greater than 0"),
     price: z
-      .number({ error: "Price is required" })
+      .number({ error: "Price is required as number" })
       .min(0, "Price must be 0 or greater")
       .refine(
         (v) => Math.round(v * 100) === v * 100,
