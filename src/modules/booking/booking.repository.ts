@@ -1,15 +1,15 @@
 import { pool } from "../../config/db";
 
-// create user booking
+// Find event by id
 export const findEventById = async (eventId: number) => {
-  // console.log(eventId);
   const result = await pool.query(
     `SELECT id, organizer_id, date, available_seats, price FROM events WHERE id = $1`,
     [eventId],
   );
-  return result.rows[0] || null;
+  return result?.rows[0] || null;
 };
 
+// Update seat for booking
 export const decreaseAvailableSeats = async (
   eventId: number,
   tickets: number,
@@ -20,7 +20,8 @@ export const decreaseAvailableSeats = async (
   );
 };
 
-export const insertBooking = async (
+// Create booking an event
+export const createBooking = async (
   eventId: number,
   attendeeId: number,
   tickets: number,
@@ -32,7 +33,7 @@ export const insertBooking = async (
      RETURNING *`,
     [eventId, attendeeId, tickets, totalPrice],
   );
-  return result.rows[0];
+  return result?.rows[0];
 };
 
 // get event for requested user's

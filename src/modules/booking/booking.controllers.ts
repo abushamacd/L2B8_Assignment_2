@@ -6,8 +6,9 @@ import {
   createBookingService,
   getUserBookingsService,
 } from "./booking.services";
+import type { IBookingRes } from "./booking.interfaces";
 
-// create event controller
+// Create event
 export const createBooking = tryCatch(async (req: Request, res: Response) => {
   const { event_id, tickets_booked } = req.body;
 
@@ -17,7 +18,7 @@ export const createBooking = tryCatch(async (req: Request, res: Response) => {
     tickets_booked,
   );
 
-  sendRes(res, {
+  sendRes<IBookingRes>(res, {
     success: true,
     message: `Book event successfully`,
     data: result,
