@@ -20,7 +20,7 @@ export const logIn = tryCatch(async (req: Request, res: Response) => {
   const result = await signInService(req.body);
   sendRes<ILoginData>(res, {
     success: true,
-    message: `Login successfully`,
+    message: `Login successful`,
     data: result,
   });
 });

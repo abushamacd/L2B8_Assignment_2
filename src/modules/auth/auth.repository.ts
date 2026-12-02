@@ -30,13 +30,13 @@ export const createUser = async (payload: IUser) => {
 };
 
 // User login
-export const logInRepo = async (payload: IAuthSignin) => {
-  const user = await pool.query(
+export const loginUser = async (payload: IAuthSignin) => {
+  const result = await pool.query(
     `
     SELECT * FROM users WHERE email=$1  
       `,
     [payload?.email],
   );
 
-  return user.rows[0];
+  return result?.rows[0];
 };
