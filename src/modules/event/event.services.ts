@@ -1,5 +1,9 @@
 import bcrypt from "bcryptjs";
-import type { IEventData, IEventRes } from "./event.interfaces";
+import type {
+  IEventData,
+  IEventRes,
+  IEventWithOrganizer,
+} from "./event.interfaces";
 import { AppError } from "../../errorFormating/appError";
 import config from "../../config/env";
 import jwt, { type JwtPayload } from "jsonwebtoken";
@@ -34,18 +38,20 @@ export const getEventsService = async (
 };
 
 // Get event by Id
-export const getEventService = async (id: number) => {
+export const getEventService = async (
+  id: number,
+): Promise<IEventWithOrganizer> => {
   if (!Number.isInteger(id) || id <= 0) {
     throw new AppError("Invalid event id");
   }
 
   const result = await getEventRepo(id);
-  const row = result.rows[0];
-  if (!row) {
+  if (!result) {
     throw new AppError("Event not found");
   }
 
-  const { organizer_user_id, organizer_name, organizer_email, ...event } = row;
+  const { organizer_user_id, organizer_name, organizer_email, ...event } =
+    result;
 
   return {
     ...event,

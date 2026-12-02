@@ -8,7 +8,7 @@ import {
   getEventsService,
   updateEventService,
 } from "./event.services";
-import type { IEventRes } from "./event.interfaces";
+import type { IEventRes, IEventWithOrganizer } from "./event.interfaces";
 
 // Create event
 export const createEvent = tryCatch(async (req: Request, res: Response) => {
@@ -36,9 +36,9 @@ export const getEvents = tryCatch(async (req: Request, res: Response) => {
 export const getEvent = tryCatch(async (req: Request, res: Response) => {
   const id = Number(req.params.id);
   const result = await getEventService(id);
-  sendRes(res, {
+  sendRes<IEventWithOrganizer>(res, {
     success: true,
-    message: `Events get successfully`,
+    message: `Events retrieved successfully`,
     data: result,
   });
 });

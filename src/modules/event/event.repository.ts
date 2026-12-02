@@ -55,7 +55,7 @@ export const getEventRepo = async (id: number) => {
     WHERE events.id = $1`,
     [id],
   );
-  return result;
+  return result?.rows[0];
 };
 
 // Event find by Id
