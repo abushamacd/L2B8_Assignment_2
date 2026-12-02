@@ -73,7 +73,7 @@ export const findBookingById = async (bookingId: number) => {
      WHERE bookings.id = $1`,
     [bookingId],
   );
-  return result.rows[0] || null;
+  return result?.rows[0] || null;
 };
 
 // Cancel requested user's booking
@@ -82,7 +82,7 @@ export const cancelBookingById = async (bookingId: number) => {
     `UPDATE bookings SET status = 'cancelled' WHERE id = $1 RETURNING *`,
     [bookingId],
   );
-  return result.rows[0];
+  return result?.rows[0];
 };
 
 // After cancel booking increase the event seat

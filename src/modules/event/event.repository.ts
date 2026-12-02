@@ -39,7 +39,7 @@ export const getEventsRepo = async (search: string | undefined) => {
    ORDER BY created_at DESC`,
     [search ? `%${search}%` : null],
   );
-  return result.rows;
+  return result?.rows;
 };
 
 // Get event by Id
@@ -66,7 +66,7 @@ export const getSoldTickets = async (eventId: number) => {
      WHERE event_id = $1 AND status = 'confirmed'`,
     [eventId],
   );
-  return result.rows[0].sold;
+  return result?.rows[0]?.sold;
 };
 
 // Update event
@@ -110,7 +110,7 @@ export const updateEventById = async (
       id,
     ],
   );
-  return result.rows[0];
+  return result?.rows[0];
 };
 
 // Event find by Id
@@ -119,7 +119,7 @@ export const findEventById = async (id: number) => {
     `SELECT id, organizer_id FROM events WHERE id = $1`,
     [id],
   );
-  return result.rows[0] || null;
+  return result?.rows[0] || null;
 };
 
 // Find booked event
@@ -128,7 +128,7 @@ export const hasConfirmedBookings = async (eventId: number) => {
     `SELECT 1 FROM bookings WHERE event_id = $1 AND status = 'confirmed' LIMIT 1`,
     [eventId],
   );
-  return result.rows.length > 0;
+  return result?.rows?.length > 0;
 };
 
 // Delete event

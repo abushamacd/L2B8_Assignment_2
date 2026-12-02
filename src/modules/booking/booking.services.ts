@@ -10,7 +10,7 @@ import {
   increaseAvailableSeats,
 } from "./booking.repository";
 
-// create event service
+// Create event service
 export const createBookingService = async (
   userId: number,
   eventId: number,
@@ -45,7 +45,7 @@ export const getUserBookingsService = async (
 ): Promise<IBookingListRes[]> => {
   const result = await findBookingsByAttendeeId(userId);
 
-  return result.map((booking) => ({
+  return result?.map((booking) => ({
     id: booking.id,
     event: {
       id: booking.event_id,
