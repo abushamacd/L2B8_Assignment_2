@@ -1,21 +1,22 @@
 import { pool } from "../../config/db";
-import { AppError } from "../../errorFormating/appError";
 import type { IUser } from "../../interface/user";
 import type { IAuthSignin } from "./auth.interfaces";
 
-// User sign up
-export const signUpRepo = async (payload: IUser) => {
-  const { name, email, password, role } = payload;
-  const hasEmail = await pool.query(
+// Check the email
+export const checkEmail = async (email: string) => {
+  const result = await pool.query(
     `
     SELECT * FROM users WHERE email=$1  
-      `,
+    `,
     [email],
   );
+  delete result?.rows[0]?.password;
+  return result?.rows[0];
+};
 
-  if (hasEmail?.rows[0]?.email === email) {
-    throw new AppError("Email already registered");
-  }
+// Create user
+export const createUser = async (payload: IUser) => {
+  const { name, email, password, role } = payload;
 
   const result = await pool.query(
     `
@@ -24,8 +25,8 @@ export const signUpRepo = async (payload: IUser) => {
     `,
     [name, email, password, role],
   );
-  delete result.rows[0].password;
-  return result.rows[0];
+  delete result?.rows[0]?.password;
+  return result?.rows[0];
 };
 
 // User login

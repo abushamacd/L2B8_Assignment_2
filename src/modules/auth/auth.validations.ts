@@ -12,6 +12,11 @@ export const signUpZod = z.object({
     password: z.string({
       error: "Password is required",
     }),
+    role: z
+      .enum(["attendee", "organizer"], {
+        error: "Role must be either 'attendee' or 'organizer'",
+      })
+      .default("attendee"),
   }),
 });
 

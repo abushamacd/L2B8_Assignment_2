@@ -1,6 +1,6 @@
 import bcrypt from "bcryptjs";
 import type { IUser, IUserRes } from "../../interface/user";
-import { logInRepo, signUpRepo } from "./auth.repository";
+import { checkEmail, createUser, logInRepo } from "./auth.repository";
 import type { IAuthSignin, ILoginData } from "./auth.interfaces";
 import { AppError } from "../../errorFormating/appError";
 import config from "../../config/env";
@@ -8,9 +8,15 @@ import jwt, { type JwtPayload } from "jsonwebtoken";
 
 // User sign up
 export const signUpService = async (payload: IUser): Promise<IUserRes> => {
+  const hasEmail = await checkEmail(payload?.email);
+
+  if (hasEmail?.email === payload?.email) {
+    throw new AppError("Email already registered");
+  }
+
   const hashPassword = await bcrypt.hash(payload?.password, 10);
   payload.password = hashPassword;
-  const result = await signUpRepo(payload);
+  const result = await createUser(payload);
 
   return result;
 };
