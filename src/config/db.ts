@@ -56,7 +56,7 @@ export const initDB = async () => {
       );
     `);
 
-    console.log("Database connected!!");
+    console.log("Database Connected Successfully");
   } catch (error) {
     console.log(error);
   }
